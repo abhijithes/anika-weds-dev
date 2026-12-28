@@ -4,7 +4,7 @@ A wedding page told by scrolling. Pull the curtains open, and the camera walks u
 
 **[See it live: anika-weds-dev.pages.dev](https://anika-weds-dev.pages.dev/)**
 
-![The start of the page: closed wine red curtains with a gold border](preview.jpg)
+![Wine red curtains with a gold border being pulled open, with a drawn bride behind them and petals in the air](preview.jpg)
 
 Plain HTML, CSS and JavaScript. No framework, no libraries, no build step. Made by [Meteolex](https://meteolex.in).
 
