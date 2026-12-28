@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" class="gate">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Anika and Dev</title>
+    <!-- a concept page, so it asks search engines to stay away: remove this line for a real wedding -->
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Pull the curtains open. The whole wedding is behind them." />
+    <meta property="og:title" content="Anika and Dev" />
+    <meta property="og:description" content="Pull the curtains open. The whole wedding is behind them." />
+    <meta property="og:type" content="website" />
+    <!-- the next two are the address and picture that chat apps show: use your own site's -->
+    <meta property="og:url" content="https://anika-weds-dev.pages.dev/" />
+    <meta property="og:image" content="https://anika-weds-dev.pages.dev/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#16040a" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <!-- 1. The curtains open, and the camera travels over the photo behind them, one line at each stop -->
+      <section id="open">
+        <div
+          class="pin"
+          id="stage"
+          style="
+            background-image: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAA6ABsDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDzb+A/73+NTQj5H9v0qPH7s/7w/rU0AzG5x0/Spex0WISPmX6Cm4qQj50+g/nTSKY2hw/1R/3x/Wp7cZhkPp+lQr/qz/vj+tT2gzBJ/nt3qZbD7EJ+/H/uj+dNPWnH78f+6P501uppjYq/6v8A4H/jU9p/qJP89u9QD/V/8C/xqW2P7l/8/nSlsLsRn78f+6P50xvvGnH78f8Auimv940xyHD/AFf/AAL/ABp8BxE1MH+r/wCBf40sRPlt9KTFLZAfvp/uj+lMf7xp5++n+6v8hTH+8aY5H//Z);
+          "
+        >
+          <canvas
+            id="c"
+            role="img"
+            aria-label="Wine red curtains with a woven gold border. Behind them, a groom in ivory holds the hand of a bride in rose, under palace arches"
+          ></canvas>
+          <div class="dim"></div>
+          <h1 id="names">
+            <span class="name" id="n1">Anika</span> <span class="and" id="and">and</span>
+            <span class="name" id="n2">Dev</span>
+          </h1>
+          <div class="low" id="low">
+            <p id="hint">Pull the curtains open</p>
+            <p id="after">Scroll, and come closer<small>A concept by Meteolex, with invented names</small></p>
+          </div>
+          <p class="line" id="l0">
+            He practised one line all morning.<small>In the mirror. In the car. To the driver.</small>
+          </p>
+          <p class="line" id="l1">She walked in, and he forgot it.<small>The driver still knows it by heart.</small></p>
+          <p class="line" id="l2">So he just held her hand.<small>It was shaking. He says it was hers.</small></p>
+          <p class="line" id="l3">Every mirror on her skirt saw it.<small>Her aunt has counted them. Twice.</small></p>
+          <p class="line" id="l4">
+            That was the whole speech.<small>Nobody asked for a longer one.</small
+            ><small class="tap">Tap them for petals</small>
+          </p>
+          <button id="b" type="button">Open the curtains</button>
+        </div>
+      </section>
+      <canvas id="bloom" aria-hidden="true"></canvas>
+      <button id="snd" type="button" data-on="Play music" data-off="Mute" aria-label="Play music" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" />
+          <g><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4" /></g>
+          <path class="x" d="M15.5 9.5l5 5m0-5l-5 5" />
+        </svg>
+      </button>
+      <!-- 2. Two portraits, moved like a slow camera -->
+      <section class="look">
+        <div class="pin">
+          <figure>
+            <img
+              src="images/portrait-hour.webp"
+              width="1920"
+              height="2880"
+              loading="lazy"
+              decoding="async"
+              alt="The bride in rose, both hands at her necklace, red bangles on her wrists"
+            />
+          </figure>
+          <div class="veil"></div>
+          <div class="say">
+            <h2>An hour earlier</h2>
+            <div>
+              <p>One necklace.<small>Four aunties, all of them in charge.</small></p>
+              <p>One deep breath.<small>Then the car started honking.</small></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="look flip">
+        <div class="pin">
+          <figure>
+            <img
+              src="images/portrait-night.webp"
+              width="1920"
+              height="2880"
+              loading="lazy"
+              decoding="async"
+              alt="The bride in burnt orange, looking down, a white flower in her hair"
+            />
+          </figure>
+          <div class="veil"></div>
+          <div class="say">
+            <h2>The night before</h2>
+            <div>
+              <p>She danced first<small>Her playlist, her rules.</small></p>
+              <p>and slept last.<small>At 2 AM she was still counting chairs.</small></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- 3. The scroll walks sideways past four days -->
+      <section id="week">
+        <div class="pin">
+          <h2 id="weekh">The week before</h2>
+          <div id="strip">
+            <figure class="day">
+              <div class="frame">
+                <img
+                  src="images/week-1-haldi.webp"
+                  width="1080"
+                  height="1440"
+                  loading="lazy"
+                  decoding="async"
+                  alt="A foot in henna kicks up a wave of turmeric powder"
+                />
+              </div>
+              <figcaption>
+                <b>Haldi</b> Everything turned yellow.<small>Including one very surprised dog.</small>
+              </figcaption>
+            </figure>
+            <figure class="day">
+              <div class="frame">
+                <img
+                  src="images/week-2-mehendi.webp"
+                  width="1080"
+                  height="1440"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Two open palms covered in dark henna, gold bangles at the wrists"
+                />
+              </div>
+              <figcaption>
+                <b>Mehendi</b> His name is hidden in there.<small>He had till the wedding to find it.</small>
+              </figcaption>
+            </figure>
+            <figure class="day">
+              <div class="frame">
+                <img
+                  src="images/week-3-sangeet.webp"
+                  width="1080"
+                  height="1440"
+                  loading="lazy"
+                  decoding="async"
+                  alt="A circle of hands in bangles holding painted dance sticks"
+                />
+              </div>
+              <figcaption>
+                <b>Sangeet</b> Nobody sat down.<small>The uncles had rehearsed. It showed.</small>
+              </figcaption>
+            </figure>
+            <figure class="day">
+              <div class="frame">
+                <img
+                  src="images/week-4-wedding.webp"
+                  width="1080"
+                  height="1440"
+                  loading="lazy"
+                  decoding="async"
+                  alt="A hand lights a tall brass lamp"
+                />
+              </div>
+              <figcaption>
+                <b>The wedding</b> One lamp, then all of them.<small>Even the generator behaved.</small>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <!-- 4. Each photo slides up over the last -->
+      <section id="met">
+        <div class="pin">
+          <div class="act">
+            <img
+              src="images/met-1-tea.webp"
+              width="1600"
+              height="2400"
+              loading="lazy"
+              decoding="async"
+              alt="Two glasses of tea on a stone, in evening light"
+            />
+          </div>
+          <div class="act">
+            <img
+              src="images/met-2-umbrella.webp"
+              width="1600"
+              height="2400"
+              loading="lazy"
+              decoding="async"
+              alt="Rain on a dark umbrella"
+            />
+          </div>
+          <div class="act">
+            <img
+              src="images/met-3-ring.webp"
+              width="1600"
+              height="2400"
+              loading="lazy"
+              decoding="async"
+              alt="A hand with a ruby ring resting at a jewelled neckline"
+            />
+          </div>
+          <div class="say" id="metsay">
+            <h2>Three years earlier</h2>
+            <div>
+              <p>
+                <span>He bought two teas.</span> <span>She drank both.</span
+                ><small>He still says he wasn’t thirsty.</small>
+              </p>
+              <p>
+                <span>He brought one umbrella.</span> <span>On purpose.</span
+                ><small>The forecast had said sunshine.</small>
+              </p>
+              <p>
+                <span>He asked.</span> <span>She was already nodding.</span
+                ><small>He had four more sentences ready.</small>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- 5. The reader takes four photos -->
+      <section id="cam">
+        <h2 id="camh">Now you take one.</h2>
+        <div class="view" id="view">
+          <img id="shot" alt="The bride under the palace arches" width="1200" height="1800" /><i></i><i></i><i></i
+          ><i></i><b id="flash"></b>
+        </div>
+        <div class="deck">
+          <ol id="prints" aria-label="Photos taken">
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+          </ol>
+          <button id="shutter" type="button" aria-label="Tap to take their photo"></button>
+          <p id="say" aria-live="polite">Tap to take their photo</p>
+        </div>
+      </section>
+      <!-- 6. The seal breaks, the card opens, a wish floats away -->
+      <section id="invite">
+        <div class="pin">
+          <div id="letter">
+            <div class="inside">
+              <i class="leaf base"></i>
+              <div class="leaf paper">
+                <p>Thank you for celebrating with us,<br />all four hundred of you.</p>
+                <h2>Anika<span>and</span>Dev</h2>
+                <p>Sunday, 13 December 2026</p>
+                <dl>
+                  <div>
+                    <dt>40</dt>
+                    <dd>Cousins</dd>
+                  </div>
+                  <div>
+                    <dt>4</dt>
+                    <dd>Aunties</dd>
+                  </div>
+                  <div>
+                    <dt>1</dt>
+                    <dd>Yellow dog</dd>
+                  </div>
+                </dl>
+                <p>The Courtyard of Lamps</p>
+              </div>
+              <i class="leaf lace"></i><i class="leaf posy l"></i><i class="leaf posy r"></i>
+            </div>
+            <div class="flap l"><i class="leaf front"></i><i class="leaf lining"></i><i class="leaf wax"></i></div>
+            <div class="flap r"><i class="leaf front"></i><i class="leaf lining"></i><i class="leaf wax"></i></div>
+          </div>
+          <form id="wishes">
+            <label for="wish">Leave them a wish</label>
+            <div>
+              <input id="wish" name="wish" maxlength="48" autocomplete="off" /><button type="submit">
+                Let it float
+              </button>
+            </div>
+            <p id="wished" aria-live="polite">An invented wedding. Your wish stays on your device.</p>
+          </form>
+        </div>
+      </section>
+      <!-- 7. The curtains close and the rings lock -->
+      <section id="end">
+        <div class="pin">
+          <picture class="back"
+            ><source media="(min-aspect-ratio:4/5)" srcset="images/couple-w.webp" />
+            <img src="images/couple-p.webp" alt="" loading="lazy" decoding="async"
+          /></picture>
+          <picture class="cur l"
+            ><source media="(min-aspect-ratio:4/5)" srcset="images/curtain-left-w.webp" />
+            <img src="images/curtain-left-p.webp" alt="" /></picture
+          ><picture class="cur r"
+            ><source media="(min-aspect-ratio:4/5)" srcset="images/curtain-right-w.webp" />
+            <img src="images/curtain-right-p.webp" alt=""
+          /></picture>
+          <div class="hush"></div>
+          <form id="next">
+            <i id="spot"></i>
+            <h2>So, who’s next?</h2>
+            <label for="who">Your friend’s name</label
+            ><input id="who" name="who" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" />
+            <p id="card"></p>
+            <a id="wa" target="_blank" rel="noopener" href="https://wa.me/">Send it on WhatsApp</a>
+          </form>
+          <footer>
+            <p>A concept by Meteolex, with invented names.<br />Drawings stand in for the photos on the live page.</p>
+          </footer>
+        </div>
+      </section>
+    </main>
+    <script>
+      // the words that the script puts on the page
+      window.WORDS = {
+        camera: {
+          head: "Now you take one.",
+          tap: "Tap to take their photo",
+          done: "You have a good eye.",
+          again: "Take them again",
+          alts: [
+            "The bride under the palace arches",
+            "The bride touching her earring",
+            "The bride turning, her veil sweeping out",
+            "The bride and groom together under the arches",
+          ],
+        },
+        end: {
+          head: "So, who’s next?",
+          label: "Your friend’s name",
+          send: "Send it on WhatsApp",
+          turn: "your turn",
+          friend: "Hey",
+          message: "Pull the curtains open:",
+        },
+        invite: { done: "There it goes. It stays on your device." },
+        pull: "pull the curtains open",
+        names: ["Anika", "Dev"],
+      };
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>
